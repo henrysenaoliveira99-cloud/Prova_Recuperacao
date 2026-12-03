@@ -49,10 +49,12 @@ def editar(id):
     # =================================================================
 
     if request.method == "POST":
-        sala.nome = request.form["nome"]
-        sala.bloco = request.form["bloco"]
-        sala.capacidade = request.form["capacidade"]
-        SalaDAO.salvar(sala)
+        SalaDAO.atualizar(
+            sala,
+            request.form["nome"],
+            request.form["bloco"],
+            int(request.form["capacidade"])
+        )
         flash("Sala atualizada.")
         return redirect(url_for("sala.index"))
 
