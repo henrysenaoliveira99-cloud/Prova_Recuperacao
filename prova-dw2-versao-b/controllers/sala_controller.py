@@ -32,6 +32,8 @@ def index():
     # Conte aqui, na SESSAO, quantas vezes esta pessoa abriu a listagem.
     # A chave deve se chamar "acessos". O template ja exibe o valor.
     # =================================================================
+    if request.method == "GET":
+        session["acessos"] = session.get("acessos", 0) + 1
 
     return render_template("index.html", salas=SalaDAO.listar())
 
@@ -45,6 +47,14 @@ def editar(id):
     # O formulario de edicao e enviado para esta rota por POST, mas nada
     # e gravado. Trate aqui o envio: grave a alteracao e volte a listagem.
     # =================================================================
+
+    if request.method == "POST":
+        sala.nome = request.form["nome"]
+        sala.bloco = request.form["bloco"]
+        sala.capacidade = request.form["capacidade"]
+        SalaDAO.salvar(sala)
+        flash("Sala atualizada.")
+        return redirect(url_for("sala.index"))
 
     return render_template("editar.html", sala=sala)
 
