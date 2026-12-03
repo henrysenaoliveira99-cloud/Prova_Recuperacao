@@ -25,6 +25,11 @@
          - havendo registros, a contagem, no formato:  N registro(s).
          - nao havendo nenhum, a frase:  Nenhuma sala cadastrada.
        ================================================================== -->
+  {% if salas %}
+    <p>{{ salas|length }} registro(s).</p>
+  {% else %}
+    <p>Nenhuma sala cadastrada.</p>
+  {% endif %}
 
   <ul id="lista">
     {% for item in salas %}
