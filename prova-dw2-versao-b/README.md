@@ -11,7 +11,8 @@ Este repositório contém um sistema de **salas** que **já executa**, mas está
 
 1. A prova é **individual**.
 2. **Consulta permitida** ao material da disciplina: apostilas, Anexos de Python e projetos-exemplo das aulas.
-
+3. **É proibido o uso de inteligência artificial** — assistentes de conversa, extensões de autocompletar do editor ou qualquer ferramenta que gere código ou texto — e a comunicação com colegas durante a prova.
+4. Havendo indício de descumprimento da regra 3, **a nota fica suspensa** e você receberá uma devolutiva considerando o que foi observado.
 5. A entrega é feita **somente pelo GitHub**. Vale o que estiver no seu repositório, enviado com `git push`, **até as 22h00** (ou até o horário individual informado pelo professor). O que não foi enviado não será corrigido.
 6. **Não altere** nomes de arquivos, endereços de rotas, nomes de campos nem a função `preparar_banco`. **Não instale pacotes** além dos que estão no `requirements.txt`.
 
