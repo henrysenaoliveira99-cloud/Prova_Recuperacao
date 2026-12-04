@@ -6,7 +6,6 @@
 var lista = document.getElementById("lista");
 var botaoAtualizar = document.getElementById("atualizar");
 
-
 // Escreve uma mensagem na tela, sem recarregar a pagina.
 function mostrarAviso(texto) {
   var aviso = document.getElementById("aviso-js");
@@ -15,7 +14,6 @@ function mostrarAviso(texto) {
     aviso.textContent = texto;
   }
 }
-
 
 // Esvazia a lista e a redesenha com os dados recebidos.
 // "dados" e um array de objetos, como o que a API devolve.
@@ -31,18 +29,26 @@ function desenharLista(dados) {
   mostrarAviso(dados.length + " registro(s) lido(s) sem recarregar a página.");
 }
 
-
 if (botaoAtualizar && lista) {
-
   botaoAtualizar.addEventListener("click", function () {
-
     // ===== ITEM 8 ===================================================
     // Ao clicar no botao, peca a lista a API, no endereco
     // /api/salas, e redesenhe a lista da pagina com o que chegar,
     // SEM recarregar. Use as funcoes que ja existem neste arquivo.
     // Se nao for possivel falar com o servidor, avise na tela.
     // ================================================================
-
+    fetch("/api/salas")
+      .then(function (resposta) {
+        if (!resposta.ok) {
+          throw new Error("Erro na API");
+        }
+        return resposta.json();
+      })
+      .then(function (dados) {
+        desenharLista(dados);
+      })
+      .catch(function () {
+        mostrarAviso("Não foi possível falar com o servidor.");
+      });
   });
-
 }
