@@ -49,3 +49,12 @@ def buscar(id):
 # Sucesso: 204, sem corpo. Se o id nao existir: 404 com
 # {"erro": "Sala nao encontrada."}.
 # =====================================================================
+@api_bp.route("/salas/<int:id>", methods=["DELETE"])
+def excluir(id):
+    sala = SalaDAO.buscar_por_id(id)
+
+    if not sala:
+        return jsonify({"erro": "Sala nao encontrada."}), 404
+
+    SalaDAO.excluir(sala)
+    return "", 204
